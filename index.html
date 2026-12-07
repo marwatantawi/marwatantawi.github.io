@@ -138,8 +138,8 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .clip:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
 .lbl{height:6px;background:var(--c)}
 .art{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g)}
-.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .4s}
-.art.ok .th{opacity:1}
+.thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .4s}
+.art.ok .thumb{opacity:1}
 .art.ok::before{display:none}
 .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 25%)}
 .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(3,10,7,.85))}
@@ -338,7 +338,7 @@ const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d
 document.getElementById("tracks").innerHTML=tracks.map((t,ti)=>`<div class="track${t.big?" big":""}" style="--c:${t.c}">
  <div class="th"><span class="tid"><i>${t.id}</i>Video track</span><h3>${t.name}</h3><p>${t.note}</p><a class="all" href="${t.all}">${t.allTxt} →</a></div>
  <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}" style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
-  <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="th" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
+  <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></div>`).join("");
 document.getElementById("roll").innerHTML=roles.map(x=>`<li><span class="r">${x.r}</span><span class="c">${x.c}</span><span class="d">${x.d}</span></li>`).join("");
 const setTh=(img,url)=>{if(!url)return;img.onload=()=>img.parentElement.classList.add("ok");img.src=url};
@@ -351,7 +351,7 @@ const thumbFor=async k=>{
   if(k.k==="tiktok"){const j=await (await fetch(`https://www.tiktok.com/oembed?url=${encodeURIComponent(k.u)}`)).json();return j.thumbnail_url}
  }catch(e){}
  return null};
-document.querySelectorAll(".art[data-t]").forEach(a=>{const k=tracks[a.dataset.t].clips[a.dataset.i];thumbFor(k).then(u=>setTh(a.querySelector(".th"),u))});
+document.querySelectorAll(".art[data-t]").forEach(a=>{const k=tracks[a.dataset.t].clips[a.dataset.i];thumbFor(k).then(u=>setTh(a.querySelector(".thumb"),u))});
 if(REEL){document.getElementById("reelbox").innerHTML=`<iframe src="${REEL}" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
