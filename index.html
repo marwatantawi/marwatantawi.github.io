@@ -138,7 +138,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .clip:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
 .lbl{height:6px;background:var(--c)}
 .art{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g)}
-.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .4s}
 .art.ok .th{opacity:1}
 .art.ok::before{display:none}
 .art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.28) 0 2px,transparent 2px 25%)}
@@ -293,7 +293,7 @@ const src={
    t = title · m = big number or label · s = small text under it · p = platform line
    k = where it lives: "vimeo", "drive", "short" (YouTube Shorts), "tiktok" or "ig"
    i = the video's ID from its link · u = the full link (only needed for tiktok and ig)
-   d = duration (optional). Drive videos must be shared as "Anyone with the link". */
+   th = cover image file in the thumbs folder (optional) · d = duration (optional). Drive videos must be shared as "Anyone with the link". */
 const tracks=[
  {id:"V1",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"https://vimeo.com/user265565069",allTxt:"All motion work",clips:[
   {t:"Client motion piece",m:"New",s:"2026 client work",p:"Motion graphics",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6"},
@@ -301,17 +301,17 @@ const tracks=[
   {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516"},
   {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565"}]},
  {id:"V2",c:"#ff5a6e",name:"Short-form that travelled",note:"True-crime shorts cut for the first second.",all:"https://www.instagram.com/truecrimesdigest/",allTxt:"All short-form",clips:[
-  {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
+  {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",th:"thumbs/sf1.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
   {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc"},
-  {t:"Off-duty cop loses control",m:"268K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"},
-  {t:"Stopped for holding a can",m:"193K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/"}]},
+  {t:"Off-duty cop loses control",m:"268K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",th:"thumbs/sf3.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"},
+  {t:"Stopped for holding a can",m:"193K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",th:"thumbs/sf4.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/"}]},
  {id:"V3",c:"#4fd8e8",big:1,name:"AI video",note:"Two AI pages I built solo. 120M+ views and 19 posts past 1M. Each video counts TikTok and Instagram together.",all:"https://www.tiktok.com/@worldas.ai",allTxt:"All AI video",clips:[
-  {t:"Frontmen around the world, Part 2",m:"14M+",s:"7.7M TikTok · 7M Instagram",p:"World As AI",d:"0:53",k:"tiktok",i:"7532535009685622021",u:"https://www.tiktok.com/@worldas.ai/video/7532535009685622021"},
-  {t:"Frontmen around the world",m:"6M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7530679816366968070",u:"https://www.tiktok.com/@worldas.ai/video/7530679816366968070"},
-  {t:"Young-Hee's name in different countries, Part 2",m:"5M",s:"3.2M TikTok · 1.8M Instagram",p:"World As AI",k:"tiktok",i:"7534019006311812357",u:"https://www.tiktok.com/@worldas.ai/video/7534019006311812357"},
-  {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7546635714880933126",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
-  {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
-  {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",p:"Nation As AI",k:"tiktok",i:"7545523022577421574",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
+  {t:"Frontmen around the world, Part 2",m:"14M+",s:"7.7M TikTok · 7M Instagram",p:"World As AI",d:"0:53",k:"tiktok",i:"7532535009685622021",th:"thumbs/ai1.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7532535009685622021"},
+  {t:"Frontmen around the world",m:"6M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7530679816366968070",th:"thumbs/ai2.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7530679816366968070"},
+  {t:"Young-Hee's name in different countries, Part 2",m:"5M",s:"3.2M TikTok · 1.8M Instagram",p:"World As AI",k:"tiktok",i:"7534019006311812357",th:"thumbs/ai3.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7534019006311812357"},
+  {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7546635714880933126",th:"thumbs/ai4.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
+  {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
+  {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
  {id:"V4",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"https://drive.google.com/drive/folders/1xvI3gm8SyMvIZq1-stsnUn0gcObZmzGi",allTxt:"All long-form",clips:[
   {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k"},
   {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd"},
@@ -343,6 +343,7 @@ document.getElementById("tracks").innerHTML=tracks.map((t,ti)=>`<div class="trac
 document.getElementById("roll").innerHTML=roles.map(x=>`<li><span class="r">${x.r}</span><span class="c">${x.c}</span><span class="d">${x.d}</span></li>`).join("");
 const setTh=(img,url)=>{if(!url)return;img.onload=()=>img.parentElement.classList.add("ok");img.src=url};
 const thumbFor=async k=>{
+ if(k.th)return k.th;
  if(k.k==="short")return `https://i.ytimg.com/vi/${k.i}/oar2.jpg`;
  if(k.k==="drive")return `https://drive.google.com/thumbnail?id=${k.i}&sz=w640`;
  try{
