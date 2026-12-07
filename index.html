@@ -56,10 +56,12 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 </header>
 
 <style>
-.hero{padding-block:clamp(20px,3vw,40px) clamp(28px,4vw,56px)}
-.mon{container-type:inline-size;position:relative;border-radius:18px;background:radial-gradient(120% 90% at 78% 8%,#16402f 0%,#0b1c15 45%,#050c09 100%);border:1px solid var(--line);overflow:hidden;aspect-ratio:16/8.2;min-height:380px;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,2.6vw,34px)}
-.mon::before{content:"";position:absolute;inset:6%;border:1px dashed #2c5543;border-radius:4px;pointer-events:none}
-.mon::after{content:"";position:absolute;inset:11%;border:1px dashed #1f3f32;border-radius:4px;pointer-events:none}
+.hero{position:relative;padding-block:clamp(20px,3vw,40px) clamp(28px,4vw,56px)}
+.tlbg{position:absolute;z-index:0;left:50%;top:clamp(0px,2vw,30px);width:min(1800px,150vw);max-width:none;transform:translateX(-50%) perspective(1400px) rotateX(26deg);transform-origin:50% 0;opacity:.22;filter:blur(1.6px) saturate(.75);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 45%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 45%,#000 35%,transparent 100%);pointer-events:none;user-select:none}
+.hero>.mon,.hero>.stats{position:relative;z-index:1}
+.mon{container-type:inline-size;position:relative;border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.06),rgba(255,255,255,0) 32%),radial-gradient(120% 90% at 78% 8%,rgba(22,64,47,.78) 0%,rgba(11,28,21,.8) 45%,rgba(5,12,9,.86) 100%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 40px 90px -40px rgba(0,0,0,.9);border:1px solid var(--line);overflow:hidden;aspect-ratio:16/8.2;min-height:380px;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(30px,4.2vw,54px)}
+.mon::before{content:"";position:absolute;inset:clamp(8px,1.1vw,14px);border:1px dashed #2c5543;border-radius:4px;pointer-events:none}
+.mon::after{content:"";position:absolute;inset:clamp(18px,2.5vw,32px);border:1px dashed #1f3f32;border-radius:4px;pointer-events:none}
 .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .mtop{position:relative;display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;z-index:1}
 .live{display:inline-flex;align-items:center;gap:8px}
@@ -81,13 +83,14 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 </style>
 <main id="top">
 <section class="wrap hero" aria-label="Introduction">
+  <img class="tlbg" src="img/timeline.jpg" alt="" aria-hidden="true">
   <div class="mon">
     <div class="grain"></div>
     <div class="mtop"><span class="live">Program</span><span class="tc">TC 00:00:00:01</span></div>
     <h1 class="word">Portfolio<span>Marwa Tantawi · Senior Video Editor &amp; AI Video Creator</span></h1>
     <div class="mbot">
       <p class="who">8+ years of <b>ads, motion graphics, YouTube long-form, trailers and AI video</b> for studios in Canada, the US and Switzerland.</p>
-      <a class="btn" href="#reel"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Watch the reel</a>
+      <a class="btn" href="#reel"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Watch showreel</a>
     </div>
   </div>
   <div class="stats">
@@ -114,7 +117,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
   <div class="wrap">
     <div class="shead"><h2 id="rt">Showreel</h2><p>Sixty seconds of the best cuts, motion and AI work in one place.</p></div>
     <div class="reelbox" id="reelbox">
-      <div class="slateb"><div class="ring"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="#3df5b4"/></svg></div><b>New reel in the edit</b><span>Until it lands, every clip below plays right here on the page.</span></div>
+      <div class="slateb"><div class="ring"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="#3df5b4"/></svg></div><b>Coming soon</b><span>Until then, scroll down to watch my work.</span></div>
       <div class="bars" aria-hidden="true"><i style="background:#ecf6f0"></i><i style="background:#f2d94e"></i><i style="background:#4fd8e8"></i><i style="background:#3df5b4"></i><i style="background:#c77dff"></i><i style="background:#ff5a6e"></i><i style="background:#4f7cff"></i></div>
     </div>
   </div>
@@ -151,8 +154,8 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .dur{position:absolute;top:8px;right:8px;z-index:1;font-family:var(--mono);font-size:13px;background:rgba(3,10,7,.75);padding:2px 7px;border-radius:5px}
 .cap{padding:10px 12px 4px;font-weight:600;font-size:15px;line-height:1.3}
 .plat{padding:0 12px 8px;color:var(--mute);font-size:13px}
-.wave{display:block;width:100%;height:28px;background:#071009;border-top:1px solid #12261d;margin-top:auto}
-.wave path{fill:color-mix(in srgb,var(--c) 70%,#0a1510)}
+.wave{display:block;width:100%;height:28px;border-top:1px solid #12261d;margin-top:auto;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 45%,transparent))}
+.wave path{fill:var(--c);opacity:.3}
 @media(max-width:900px){.track{grid-template-columns:1fr}.th{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.th p{flex-basis:100%}.all{margin:0 0 0 auto}.lane{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}.clip{flex:0 0 min(270px,74%);scroll-snap-align:start}.pl{opacity:1}}
 </style>
 <section class="sec work" id="work" aria-labelledby="wt">
@@ -293,16 +296,16 @@ const src={
    t = title · m = big number or label · s = small text under it · p = platform line
    k = where it lives: "vimeo", "drive", "short" (YouTube Shorts), "tiktok" or "ig"
    i = the video's ID from its link · u = the full link (only needed for tiktok and ig)
-   th = cover image file in the thumbs folder (optional) · d = duration (optional). Drive videos must be shared as "Anyone with the link". */
+   th = cover image file in the thumbs folder (optional) · d = duration (optional) · o:"v" = vertical video. Drive videos must be shared as "Anyone with the link". */
 const tracks=[
- {id:"V1",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"https://vimeo.com/user265565069",allTxt:"All motion work",clips:[
-  {t:"Client motion piece",m:"New",s:"2026 client work",p:"Motion graphics",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6"},
-  {t:"Sam Altman: ChatGPT",m:"Explainer",s:"motion documentary",p:"Motion graphics",k:"drive",i:"1EzQrJ-jcKelPKnQA9QzffpveMkx56umf"},
-  {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516"},
-  {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565"}]},
- {id:"V2",c:"#ff5a6e",name:"Short-form that travelled",note:"True-crime shorts cut for the first second.",all:"https://www.instagram.com/truecrimesdigest/",allTxt:"All short-form",clips:[
+ {id:"V1",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"motion.html",allTxt:"All motion work",clips:[
+  {t:"Base360 app promo",m:"UI motion",s:"SaaS spokesperson ad",p:"Motion graphics · 2026",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6",th:"thumbs/m1.jpg"},
+  {t:"Sam Altman: ChatGPT",m:"Explainer",s:"motion documentary",p:"Motion graphics",k:"drive",i:"1EzQrJ-jcKelPKnQA9QzffpveMkx56umf",o:"v",th:"thumbs/m2.jpg"},
+  {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516",th:"thumbs/m3.jpg"},
+  {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565",th:"thumbs/m4.jpg"}]},
+ {id:"V2",c:"#ff5a6e",name:"Short-form that travelled",note:"True-crime shorts cut for the first second.",all:"short-form.html",allTxt:"All short-form",clips:[
   {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",th:"thumbs/sf1.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
-  {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc"},
+  {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc",th:"thumbs/sf2.jpg"},
   {t:"Off-duty cop loses control",m:"268K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",th:"thumbs/sf3.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"},
   {t:"Stopped for holding a can",m:"193K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",th:"thumbs/sf4.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/"}]},
  {id:"V3",c:"#4fd8e8",big:1,name:"AI video",note:"Two AI pages I built solo. 120M+ views and 19 posts past 1M. Each video counts TikTok and Instagram together.",all:"https://www.tiktok.com/@worldas.ai",allTxt:"All AI video",clips:[
@@ -312,16 +315,16 @@ const tracks=[
   {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7546635714880933126",th:"thumbs/ai4.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
   {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
   {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
- {id:"V4",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"https://drive.google.com/drive/folders/1xvI3gm8SyMvIZq1-stsnUn0gcObZmzGi",allTxt:"All long-form",clips:[
-  {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k"},
-  {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd"},
-  {t:"The Alcatraz Escape",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1pGZqe7MY8NknfLIhPv0OuLLv_6Bn-DXj"},
-  {t:"The Murders of Barry and Honey Sherman",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1SvtIiGlxVLBQF08kNL9ZBCcRsK1P5nHF"}]},
- {id:"V5",c:"#f2d94e",name:"Trailers & teasers",note:"Short cuts that sell the full episode.",all:"https://drive.google.com/drive/folders/1xvI3gm8SyMvIZq1-stsnUn0gcObZmzGi",allTxt:"All teasers",clips:[
-  {t:"The Japanese Real-Life Truman Show",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1zZXCKdg8OjcDrMLLVRvuerReW6vvXYiO"},
-  {t:"The Keddie Cabin Murders",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1Xbd2oUnZE_D4f7yJ6An6fLGyLI8BBph-"},
-  {t:"The Death of Elisa Lam",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1ApJTlfGRp0VmJA_VrzZ5dOEFg8WTbPgw"},
-  {t:"The Hello Kitty Murders",m:"Teaser",s:"vertical trailer",p:"YouTube Shorts",k:"short",i:"Dsx73377mxw"}]}
+ {id:"V4",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"long-form.html",allTxt:"All long-form",clips:[
+  {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k",th:"thumbs/lf1.jpg"},
+  {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd",th:"thumbs/lf2.jpg"},
+  {t:"The Alcatraz Escape",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1pGZqe7MY8NknfLIhPv0OuLLv_6Bn-DXj",th:"thumbs/lf3.jpg"},
+  {t:"The Murders of Barry and Honey Sherman",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1SvtIiGlxVLBQF08kNL9ZBCcRsK1P5nHF",th:"thumbs/lf4.jpg"}]},
+ {id:"V5",c:"#f2d94e",name:"Trailers & teasers",note:"Short cuts that sell the full episode.",all:"teasers.html",allTxt:"All teasers",clips:[
+  {t:"The Japanese Real-Life Truman Show",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1zZXCKdg8OjcDrMLLVRvuerReW6vvXYiO",o:"v",th:"thumbs/t1.jpg"},
+  {t:"The Keddie Cabin Murders",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1Xbd2oUnZE_D4f7yJ6An6fLGyLI8BBph-",o:"v",th:"thumbs/t2.jpg"},
+  {t:"The Death of Elisa Lam",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1ApJTlfGRp0VmJA_VrzZ5dOEFg8WTbPgw",o:"v",th:"thumbs/t3.jpg"},
+  {t:"The Hello Kitty Murders",m:"Teaser",s:"vertical trailer",p:"YouTube Shorts",k:"short",i:"Dsx73377mxw",th:"thumbs/t4.jpg"}]}
 ];
 const roles=[
  {r:"Independent Filmmaker & AI Video Creator",c:"Self-employed · remote",d:"2026 – now"},
@@ -355,7 +358,7 @@ document.querySelectorAll(".art[data-t]").forEach(a=>{const k=tracks[a.dataset.t
 if(REEL){document.getElementById("reelbox").innerHTML=`<iframe src="${REEL}" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
-const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",s[2]==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");sm.textContent=`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
+const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");sm.textContent=`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
 const close=()=>{lb.classList.remove("on");scr.innerHTML="";document.body.style.overflow="";last&&last.focus()};
 document.getElementById("tracks").addEventListener("click",e=>{const a=e.target.closest(".clip");if(!a)return;e.preventDefault();open(tracks[a.dataset.t].clips[a.dataset.i],a)});
 xb.addEventListener("click",close);
