@@ -1,4 +1,4 @@
-# Marwa Tantawi · Portfolio
+# Marwa Ismail · Portfolio
 
 Live at **https://marwatantawi.github.io**
 
