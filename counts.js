@@ -4,7 +4,7 @@
 (async()=>{
  let c;try{c=await (await fetch("counts.json",{cache:"no-cache"})).json()}catch(e){return}
  const v=c.views||{};
- const fmt=n=>n>=1e6?(Math.floor(n/1e5)/10).toFixed(1).replace(/\.0$/,"")+"M":n>=1e3?Math.floor(n/1e3)+"K":String(n);
+ const fmt=n=>n>=1e6?(Math.floor(n/1e5)/10).toFixed(1).replace(/\.0$/,"")+"M":n>=1e5?Math.floor(n/1e3)+"K":n>=1e3?(Math.floor(n/100)/10).toFixed(1).replace(/\.0$/,"")+"K":String(n);
  document.querySelectorAll("[data-a]").forEach(el=>{
   let d;try{d=JSON.parse(decodeURIComponent(el.dataset.a))}catch(e){return}
   const parts=d.a.map(x=>typeof x==="number"?x:v[x]);
