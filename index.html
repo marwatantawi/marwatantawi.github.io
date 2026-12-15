@@ -29,6 +29,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .shead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
 .shead p{margin:0;color:var(--mute);max-width:36em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.clip .plat{display:none}.clip .cap{padding:10px 12px 18px}
 </style>
 </head>
 <body>
@@ -49,7 +50,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top">Marwa Ismail</a>
-    <nav class="nav" aria-label="Sections"><a href="#reel">Reel</a><a href="#work">Work</a><a class="hide" href="#channels">Channels</a><a href="#credits">Experience</a><a href="#contact">Contact</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#work">Work</a><a class="hide" href="#channels">Channels</a><a href="#credits">Experience</a><a href="#contact">Contact</a></nav>
     <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
   </div>
   <div class="ruler" aria-hidden="true"><i class="head" id="head"></i></div>
@@ -95,16 +96,14 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
     <h1 class="word">Portfolio<span>Marwa Ismail · Senior Video Editor &amp; AI Video Creator</span></h1>
     <div class="mbot">
       <p class="who">9+ years of <b>ads, motion graphics, YouTube long-form, trailers and AI video</b> for studios in Canada, the US and Switzerland.</p>
-      <a class="btn" href="#reel"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Watch showreel</a>
+      <a class="btn" href="#work"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="currentColor"/></svg>Watch my work</a>
     </div>
   </div>
-  <div class="stats">
+  <div class="stats" style="grid-template-columns:repeat(4,1fr)">
     <div class="stat"><b>3,000+</b><span>videos edited</span></div>
     <div class="stat"><b>500+</b><span>motion graphics pieces</span></div>
     <div class="stat"><b>120M+</b><span>views across two client pages</span></div>
     <div class="stat"><b>300K+</b><span>followers built on client pages</span></div>
-    <div class="stat"><b>120K+</b><span>YouTube subscribers</span></div>
-    <div class="stat"><b>9+ yrs</b><span>in post-production</span></div>
   </div>
 </section>
 
@@ -118,15 +117,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .slateb span{color:var(--mute)}
 .bars{position:absolute;left:0;right:0;bottom:0;height:8px;display:grid;grid-template-columns:repeat(7,1fr)}
 </style>
-<section class="sec" id="reel" aria-labelledby="rt">
-  <div class="wrap">
-    <div class="shead"><h2 id="rt">Showreel</h2><p>Sixty seconds of the best cuts, motion and AI work in one place.</p></div>
-    <div class="reelbox" id="reelbox">
-      <div class="slateb"><div class="ring"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z" fill="#3df5b4"/></svg></div><b>Coming soon</b><span>Until then, scroll down to watch my work.</span></div>
-      <div class="bars" aria-hidden="true"><i style="background:#ecf6f0"></i><i style="background:#f2d94e"></i><i style="background:#4fd8e8"></i><i style="background:#3df5b4"></i><i style="background:#c77dff"></i><i style="background:#ff5a6e"></i><i style="background:#4f7cff"></i></div>
-    </div>
-  </div>
-</section>
+
 
 <style>
 .work{background:linear-gradient(180deg,var(--bg),#060d0a)}
@@ -148,7 +139,8 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .clip:hover,.clip:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
 .clip:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 60%,transparent)}
 .lbl{height:6px;background:var(--c)}
-.art{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g)}
+.art{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--g);flex:1 0 auto}
+.thumb[src*="thumbs/ap"]{object-position:50% 50%}
 .thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;transition:opacity .4s}
 .art.ok .thumb{opacity:1}
 .art.ok{background:#000}
@@ -192,7 +184,7 @@ div.ch:hover{transform:none;border-color:var(--line);border-top-color:var(--c)}
   <div class="wrap">
     <div class="shead"><h2 id="cht">Channels I built</h2><p>Pages I grew from the first post: the ideas, the generation, the edit and the publishing.</p></div>
     <div class="chgrid">
-      <a class="ch" style="--c:#c77dff" href="https://www.youtube.com/@AGirlEditor7"><small>My channel · YouTube</small><b>A Girl Editor</b><span class="n">122K</span><span class="d">subscribers</span><span class="go">Visit channel →</span></a>
+      <a class="ch" style="--c:#c77dff" href="https://www.youtube.com/@AGirlEditor7"><small>My channel · YouTube</small><b>A Girl Editor</b><span class="n">120K+</span><span class="d">subscribers</span><span class="go">Visit channel →</span></a>
       <a class="ch" style="--c:#4fd8e8" href="https://www.tiktok.com/@worldas.ai"><small>Client page · TikTok &amp; Instagram</small><b>World As AI</b><span class="n">73K</span><span class="d">followers at peak · 12 videos past 1M</span><span class="go">Visit page →</span></a>
       <a class="ch" style="--c:#4f7cff" href="https://www.tiktok.com/@nationsas.ai"><small>Client page · TikTok &amp; Instagram</small><b>Nation As AI</b><span class="n">53.4M</span><span class="d">views on its top reel · 39K followers at peak</span><span class="go">Visit page →</span></a>
       <a class="ch" style="--c:#ff9f5a" href="https://www.facebook.com/profile.php?id=61590252996282"><small>An AI persona · Facebook</small><b>Relationship Advice</b><span class="n">47K+</span><span class="d">followers · reels up to 1.4M views</span><span class="go">Visit page →</span></a>
@@ -309,11 +301,11 @@ const src={
    th = cover image file in the thumbs folder (optional) · d = duration (optional) · o:"v" = vertical video. Drive videos must be shared as "Anyone with the link".
    a = (optional) keeps the big number up to date by itself. List the parts that add up to the number: "tt:ID" (TikTok), "yt:ID" (YouTube), "fb:ID" (Facebook reel) are refreshed every 2 days from counts.json; a plain number (like 7000000 for Instagram) stays as you typed it. f = (optional) the small text, with {0} {1} standing for each part. */
 const tracks=[
- {id:"V1",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"motion.html",allTxt:"All motion work",clips:[
-  {t:"Base360 app promo",m:"UI motion",s:"SaaS spokesperson ad",p:"Motion graphics · 2026",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6",th:"thumbs/m1.jpg"},
-  {t:"Sam Altman: ChatGPT",m:"Explainer",s:"motion documentary",p:"Motion graphics",k:"drive",i:"1EzQrJ-jcKelPKnQA9QzffpveMkx56umf",o:"v",th:"thumbs/m2.jpg"},
-  {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516",th:"thumbs/m3.jpg"},
-  {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565",th:"thumbs/m4.jpg"}]},
+ {id:"V1",c:"#ff9f5a",name:"AI persona",note:"A relationship-advice character I run solo: topic research, scripts, one consistent face and voice, the edit, publishing and analytics. 47K followers.",all:"ai-persona.html",allTxt:"All persona reels",clips:[
+  {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
+  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
+  {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
+  {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"}]},
  {id:"V2",c:"#ff5a6e",name:"Short-form that travelled",note:"True-crime shorts cut for the first second.",all:"short-form.html",allTxt:"All short-form",clips:[
   {t:"Principal stands up to police",m:"4.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DCzvCu5utHI",th:"thumbs/sf_principal.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DCzvCu5utHI/"},
   {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",th:"thumbs/sf1.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
@@ -326,21 +318,21 @@ const tracks=[
   {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",a:["tt:7565189877164182840",124000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
   {t:"Horror dolls on streets around the world, Part 2",m:"3M",s:"2.7M TikTok · 311K Instagram",a:["tt:7562592942838254860",311000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7562592942838254860",th:"thumbs/ai_hd2.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7562592942838254860"},
   {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",a:["tt:7545523022577421574"],p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
- {id:"V4",c:"#ff9f5a",name:"AI persona, start to finish",note:"A relationship-advice character I run solo: topic research, scripts, one consistent face and voice, the edit, publishing and analytics. 47K followers.",all:"ai-persona.html",allTxt:"All persona reels",clips:[
-  {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
-  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
-  {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
-  {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"}]},
+ {id:"V4",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"motion.html",allTxt:"All motion work",clips:[
+  {t:"Base360 app promo",m:"UI motion",s:"SaaS spokesperson ad",p:"Motion graphics · 2026",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6",th:"thumbs/m1.jpg"},
+  {t:"Sam Altman: ChatGPT",m:"Explainer",s:"motion documentary",p:"Motion graphics",k:"drive",i:"1EzQrJ-jcKelPKnQA9QzffpveMkx56umf",o:"v",th:"thumbs/m2.jpg"},
+  {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516",th:"thumbs/m3.jpg"},
+  {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565",th:"thumbs/m4.jpg"}]},
  {id:"V5",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"long-form.html",allTxt:"All long-form",clips:[
-  {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k",th:"thumbs/lf1.jpg"},
-  {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd",th:"thumbs/lf2.jpg"},
-  {t:"The Alcatraz Escape",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1pGZqe7MY8NknfLIhPv0OuLLv_6Bn-DXj",th:"thumbs/lf3.jpg"},
-  {t:"The Murders of Barry and Honey Sherman",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1SvtIiGlxVLBQF08kNL9ZBCcRsK1P5nHF",th:"thumbs/lf4.jpg"}]},
+  {t:"The Japanese Real-Life Truman Show",m:"",s:"",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k",th:"thumbs/lf1.jpg"},
+  {t:"The Disappearance of the Frog Boys",m:"",s:"",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd",th:"thumbs/lf2.jpg"},
+  {t:"The Alcatraz Escape",m:"",s:"",p:"YouTube long-form",k:"drive",i:"1pGZqe7MY8NknfLIhPv0OuLLv_6Bn-DXj",th:"thumbs/lf3.jpg"},
+  {t:"The Murders of Barry and Honey Sherman",m:"",s:"",p:"YouTube long-form",k:"drive",i:"1SvtIiGlxVLBQF08kNL9ZBCcRsK1P5nHF",th:"thumbs/lf4.jpg"}]},
  {id:"V6",c:"#f2d94e",name:"Trailers & teasers",note:"Short cuts that sell the full episode.",all:"teasers.html",allTxt:"All teasers",clips:[
-  {t:"The Japanese Real-Life Truman Show",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1zZXCKdg8OjcDrMLLVRvuerReW6vvXYiO",o:"v",th:"thumbs/t1.jpg"},
-  {t:"The Keddie Cabin Murders",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1Xbd2oUnZE_D4f7yJ6An6fLGyLI8BBph-",o:"v",th:"thumbs/t2.jpg"},
-  {t:"The Death of Elisa Lam",m:"Teaser",s:"episode trailer",p:"YouTube teaser",k:"drive",i:"1ApJTlfGRp0VmJA_VrzZ5dOEFg8WTbPgw",o:"v",th:"thumbs/t3.jpg"},
-  {t:"The Hello Kitty Murders",m:"Teaser",s:"vertical trailer",p:"YouTube Shorts",k:"short",i:"Dsx73377mxw",th:"thumbs/t4.jpg"}]}
+  {t:"The Japanese Real-Life Truman Show",m:"",s:"",p:"YouTube teaser",k:"drive",i:"1zZXCKdg8OjcDrMLLVRvuerReW6vvXYiO",o:"v",th:"thumbs/t1.jpg"},
+  {t:"The Keddie Cabin Murders",m:"",s:"",p:"YouTube teaser",k:"drive",i:"1Xbd2oUnZE_D4f7yJ6An6fLGyLI8BBph-",o:"v",th:"thumbs/t2.jpg"},
+  {t:"The Death of Elisa Lam",m:"",s:"",p:"YouTube teaser",k:"drive",i:"1ApJTlfGRp0VmJA_VrzZ5dOEFg8WTbPgw",o:"v",th:"thumbs/t3.jpg"},
+  {t:"The Hello Kitty Murders",m:"",s:"",p:"YouTube Shorts",k:"short",i:"Dsx73377mxw",th:"thumbs/t4.jpg"}]}
 ];
 const roles=[
  {r:"Independent Filmmaker & AI Video Creator",c:"Self-employed · remote",d:"2026 – now"},

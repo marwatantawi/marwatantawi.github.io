@@ -113,13 +113,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .endpad{padding-bottom:clamp(36px,5vw,72px)}
 .nav a[aria-current]{color:var(--ink);background:var(--panel2)}
 @media(max-width:640px){.next{grid-template-columns:1fr}.next a:last-child{text-align:left}}
+.thumb[src*="thumbs/ap"]{object-position:50% 50%}
+.grid .art,.art{aspect-ratio:1/1}
 </style>
 </head>
 <body style="--c:#ff9f5a">
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="index.html">Marwa Ismail</a>
-    <nav class="nav" aria-label="Work"><a href="index.html#work">Timeline</a><a class="hide" href="motion.html">Motion</a><a class="hide" href="short-form.html">Short-form</a><a class="hide" href="ai-persona.html" aria-current="page">AI persona</a><a class="hide" href="long-form.html">Long-form</a><a class="hide" href="teasers.html">Teasers</a></nav>
+    <nav class="nav" aria-label="Work"><a href="index.html#work">Timeline</a><a class="hide" href="ai-persona.html" aria-current="page">AI persona</a><a class="hide" href="short-form.html">Short-form</a><a class="hide" href="motion.html">Motion</a><a class="hide" href="long-form.html">Long-form</a><a class="hide" href="teasers.html">Teasers</a></nav>
     <span class="tc" id="tc" aria-hidden="true">00:00:00:00</span>
   </div>
   <div class="ruler" aria-hidden="true"><i class="head" id="head"></i></div>
@@ -127,7 +129,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main>
 <section class="wrap phero">
   <a class="back" href="index.html#work">← Back to the timeline</a>
-  <div class="ptag"><i>V4</i>Video track · AI persona, start to finish · 11 videos</div>
+  <div class="ptag"><i>V1</i>Video track · AI persona · 11 videos</div>
   <h1>AI persona</h1>
   <p>A relationship-advice character I built from nothing and run entirely on my own. I research what the audience is struggling with, write every script, keep one face and one voice consistent across every reel, edit, publish, then read the analytics to decide what he says next. <b>47K followers</b> and reels up to <b>1.4M views</b>. <a href="https://www.facebook.com/profile.php?id=61590252996282" target="_blank" rel="noopener">Visit the page →</a></p>
   <ul class="did" aria-label="What I did"><li>Topic research</li><li>Scriptwriting</li><li>Character design</li><li>Same face, every reel</li><li>Same voice, every reel</li><li>Editing & captions</li><li>Publishing</li><li>Reading analytics</li></ul>
@@ -135,7 +137,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </section>
 <div class="wrap" id="groups"></div>
 <section class="wrap endpad">
-  <nav class="next" aria-label="Other tracks"><a href="short-form.html" style="--nc:#ff5a6e"><small>← Previous track</small><b>All short-form</b></a><a href="long-form.html" style="--nc:#c77dff"><small>Next track →</small><b>All long-form</b></a></nav>
+  <nav class="next" aria-label="Other tracks"><a href="index.html#work" style="--nc:#3df5b4"><small>← Back to</small><b>The full timeline</b></a><a href="short-form.html" style="--nc:#ff5a6e"><small>Next track →</small><b>All short-form</b></a></nav>
   <div class="cta"><h2>Let's make the next one.</h2><div><a class="btn" href="mailto:marwaismail8890@gmail.com">Email me</a><a class="ghost" href="https://www.linkedin.com/in/marwa-ismail">LinkedIn</a></div></div>
 </section>
 </main>
@@ -178,9 +180,9 @@ const groups=[
   {t:"Do you miss him, or just the company?",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2292295304673271",o:"v",d:"0:26",th:"thumbs/ap9.jpg"}
  ]},
  {name:"Most viral",clips:[
+  {t:"A real man protects the relationship",m:"1.5M",s:"views",p:"Facebook Reels",k:"fb",i:"2263618241119793",o:"v",d:"0:21",th:"thumbs/ap12.jpg",a:["fb:2263618241119793"]},
   {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
-  {t:"A real man gives you peace",m:"1M",s:"views",p:"Facebook Reels",k:"fb",i:"1040475152248467",o:"v",d:"0:20",th:"thumbs/ap10.jpg",a:["fb:1040475152248467"]},
-  {t:"Never trust a man who does this",m:"59K",s:"views",p:"Facebook Reels",k:"fb",i:"4037232703240086",o:"v",d:"0:21",th:"thumbs/ap11.jpg",a:["fb:4037232703240086"]}
+  {t:"A real man gives you peace",m:"1M",s:"views",p:"Facebook Reels",k:"fb",i:"1040475152248467",o:"v",d:"0:20",th:"thumbs/ap10.jpg",a:["fb:1040475152248467"]}
  ]}
 ];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
