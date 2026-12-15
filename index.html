@@ -268,9 +268,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(2,6,4,.88);backdrop-filter:blur(6px)}
 .lb.on{display:grid}
 .lbin{position:relative;width:min(1100px,100%);display:grid;gap:12px}
-.lbin.v{width:min(420px,100%)}
+.lbin.v{width:min(420px,100%,calc(72vh * 9 / 16));width:min(420px,100%,calc(72svh * 9 / 16))}
 .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);max-height:80vh}
-.lbin.v .scr{aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%}
+.lbin.v .scr{aspect-ratio:9/16;max-height:none;margin-inline:auto;width:100%}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lbt{font-weight:600}
@@ -324,10 +324,10 @@ const tracks=[
   {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",a:["tt:7565189877164182840",124000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
   {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",a:["tt:7545523022577421574"],p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
  {id:"V4",c:"#ff9f5a",name:"AI persona, start to finish",note:"A relationship-advice character I run solo: topic research, scripts, one consistent face and voice, the edit, publishing and analytics. 47K followers.",all:"ai-persona.html",allTxt:"All persona reels",clips:[
+  {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
   {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
-  {t:"You say “I’m fine” so easily",m:"6.6K",s:"views",p:"Facebook Reels",k:"fb",i:"1378211427636457",o:"v",d:"0:25",th:"thumbs/ap5.jpg",a:["fb:1378211427636457"]},
-  {t:"Mixed signals are the signal",m:"4.6K",s:"views",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg",a:["fb:1138337765845693"]},
-  {t:"The small things he never did",m:"4.4K",s:"views",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg",a:["fb:1048958534881773"]}]},
+  {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
+  {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"}]},
  {id:"V5",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"long-form.html",allTxt:"All long-form",clips:[
   {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k",th:"thumbs/lf1.jpg"},
   {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd",th:"thumbs/lf2.jpg"},
@@ -354,7 +354,7 @@ const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d
 document.getElementById("tracks").innerHTML=tracks.map((t,ti)=>`<div class="track${t.big?" big":""}" style="--c:${t.c}">
  <div class="th"><span class="tid"><i>${t.id}</i>Video track</span><h3>${t.name}</h3><p>${t.note}</p><a class="all" href="${t.all}">${t.allTxt} →</a></div>
  <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
-  <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
+  <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}${k.m?`<span class="met">${k.m}<small>${k.s}</small></span>`:""}</div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></div>`).join("");
 document.getElementById("roll").innerHTML=roles.map(x=>`<li><span class="r">${x.r}</span><span class="c">${x.c}</span><span class="d">${x.d}</span></li>`).join("");
 const setTh=(img,url)=>{if(!url)return;img.onload=()=>img.parentElement.classList.add("ok");img.src=url};
@@ -371,7 +371,7 @@ document.querySelectorAll(".art[data-t]").forEach(a=>{const k=tracks[a.dataset.t
 if(REEL){document.getElementById("reelbox").innerHTML=`<iframe src="${REEL}" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
-const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
+const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:k.m?`${k.m} ${k.s} · ${k.p}`:k.p;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
 const close=()=>{lb.classList.remove("on");scr.innerHTML="";document.body.style.overflow="";last&&last.focus()};
 document.getElementById("tracks").addEventListener("click",e=>{const a=e.target.closest(".clip");if(!a)return;e.preventDefault();open(tracks[a.dataset.t].clips[a.dataset.i],a)});
 xb.addEventListener("click",close);

@@ -70,9 +70,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(2,6,4,.88);backdrop-filter:blur(6px)}
 .lb.on{display:grid}
 .lbin{position:relative;width:min(1100px,100%);display:grid;gap:12px}
-.lbin.v{width:min(420px,100%)}
+.lbin.v{width:min(420px,100%,calc(72vh * 9 / 16));width:min(420px,100%,calc(72svh * 9 / 16))}
 .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);max-height:80vh}
-.lbin.v .scr{aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%}
+.lbin.v .scr{aspect-ratio:9/16;max-height:none;margin-inline:auto;width:100%}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lbt{font-weight:600}
@@ -168,15 +168,15 @@ const src={
    To add a new section, copy a whole {name:...,clips:[...]} block. */
 const groups=[
  {name:"Reels",clips:[
+  {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
   {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
-  {t:"You say “I’m fine” so easily",m:"6.6K",s:"views",p:"Facebook Reels",k:"fb",i:"1378211427636457",o:"v",d:"0:25",th:"thumbs/ap5.jpg",a:["fb:1378211427636457"]},
-  {t:"Mixed signals are the signal",m:"4.6K",s:"views",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg",a:["fb:1138337765845693"]},
-  {t:"The small things he never did",m:"4.4K",s:"views",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg",a:["fb:1048958534881773"]},
-  {t:"Forgive the woman you used to be",m:"3.9K",s:"views",p:"Facebook Reels",k:"fb",i:"1024141136857279",o:"v",d:"0:30",th:"thumbs/ap8.jpg",a:["fb:1024141136857279"]},
-  {t:"Do you miss him, or just the company?",m:"3.1K",s:"views",p:"Facebook Reels",k:"fb",i:"2292295304673271",o:"v",d:"0:26",th:"thumbs/ap9.jpg",a:["fb:2292295304673271"]},
-  {t:"Toxic healing vs real healing",m:"2.7K",s:"views",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg",a:["fb:1105881652232215"]},
-  {t:"Rest before your body forces you to",m:"2.4K",s:"views",p:"Facebook Reels",k:"fb",i:"1828175438516508",o:"v",d:"0:25",th:"thumbs/ap6.jpg",a:["fb:1828175438516508"]},
-  {t:"Skip the holiday table that hurts you",m:"2.3K",s:"views",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg",a:["fb:2227940424796301"]}
+  {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
+  {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"},
+  {t:"You say “I’m fine” so easily",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1378211427636457",o:"v",d:"0:25",th:"thumbs/ap5.jpg"},
+  {t:"Rest before your body forces you to",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1828175438516508",o:"v",d:"0:25",th:"thumbs/ap6.jpg"},
+  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
+  {t:"Forgive the woman you used to be",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1024141136857279",o:"v",d:"0:30",th:"thumbs/ap8.jpg"},
+  {t:"Do you miss him, or just the company?",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2292295304673271",o:"v",d:"0:26",th:"thumbs/ap9.jpg"}
  ]}
 ];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -186,7 +186,7 @@ const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d
 const C=getComputedStyle(document.body).getPropertyValue("--c").trim();
 const all=[];
 document.getElementById("groups").innerHTML=groups.map(g=>`<section class="group" aria-label="${g.name}"><div class="ghead"><h2>${g.name}</h2><span>${g.clips.length} video${g.clips.length>1?"s":""}</span></div><div class="grid">${g.clips.map((k,i)=>{const n=all.push(k)-1;const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-n="${n}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(C,n)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
-  <div class="lbl"></div><div class="art" data-n="${n}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
+  <div class="lbl"></div><div class="art" data-n="${n}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}${k.m?`<span class="met">${k.m}<small>${k.s}</small></span>`:""}</div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></section>`).join("");
 const setTh=(img,url)=>{if(!url)return;img.onload=()=>img.parentElement.classList.add("ok");img.src=url};
 const thumbFor=async k=>{
@@ -201,7 +201,7 @@ const thumbFor=async k=>{
 document.querySelectorAll(".art[data-n]").forEach(a=>{thumbFor(all[a.dataset.n]).then(u=>setTh(a.querySelector(".thumb"),u))});
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
-const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
+const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:k.m?`${k.m} ${k.s} · ${k.p}`:k.p;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
 const close=()=>{lb.classList.remove("on");scr.innerHTML="";document.body.style.overflow="";last&&last.focus()};
 document.getElementById("groups").addEventListener("click",e=>{const a=e.target.closest(".clip");if(!a)return;e.preventDefault();open(all[a.dataset.n],a)});
 xb.addEventListener("click",close);

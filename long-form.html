@@ -70,9 +70,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:clamp(12px,3vw,40px);background:rgba(2,6,4,.88);backdrop-filter:blur(6px)}
 .lb.on{display:grid}
 .lbin{position:relative;width:min(1100px,100%);display:grid;gap:12px}
-.lbin.v{width:min(420px,100%)}
+.lbin.v{width:min(420px,100%,calc(72vh * 9 / 16));width:min(420px,100%,calc(72svh * 9 / 16))}
 .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);max-height:80vh}
-.lbin.v .scr{aspect-ratio:9/16;max-height:78vh;margin-inline:auto;width:100%}
+.lbin.v .scr{aspect-ratio:9/16;max-height:none;margin-inline:auto;width:100%}
 .scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lbt{font-weight:600}
