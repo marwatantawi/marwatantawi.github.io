@@ -19,6 +19,8 @@ jobs:
           python-version: "3.12"
       - run: pip install --quiet yt-dlp
       - run: python tools/update_counts.py
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - name: Save new numbers
         run: |
           if ! git diff --quiet counts.json 2>/dev/null || [ -n "$(git status --porcelain counts.json)" ]; then

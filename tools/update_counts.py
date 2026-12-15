@@ -7,7 +7,7 @@ Safe by design:
 - A number only ever goes up. If a fetch fails or looks wrong, the old number stays.
 - It finds the videos to check by reading "tt:", "yt:" and "fb:" keys in the site's pages.
 """
-import json, re, time, random, pathlib, sys
+import json, os, re, time, random, pathlib, sys, urllib.request
 import yt_dlp
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -31,8 +31,21 @@ def parse_short(txt):
     n = float(m.group(1).replace(",", ""))
     return int(n * {"k": 1e3, "m": 1e6}.get(m.group(2).lower(), 1))
 
+def youtube_api(vid):
+    # Optional: with a free YouTube Data API key saved as the repo secret YT_API_KEY,
+    # YouTube numbers come from Google's official API (YouTube blocks anonymous page reads).
+    key = os.environ.get("YT_API_KEY")
+    if not key:
+        return None
+    url = f"https://www.googleapis.com/youtube/v3/videos?part=statistics&id={vid}&key={key}"
+    with urllib.request.urlopen(url, timeout=30) as r:
+        items = json.load(r).get("items") or []
+    return int(items[0]["statistics"]["viewCount"]) if items else None
+
 def fetch(key):
     kind, vid = key.split(":", 1)
+    if kind == "yt" and os.environ.get("YT_API_KEY"):
+        return youtube_api(vid)
     opts = {"quiet": True, "no_warnings": True, "skip_download": True, "noplaylist": True,
             "socket_timeout": 30, "extractor_retries": 1}
     with yt_dlp.YoutubeDL(opts) as ydl:
