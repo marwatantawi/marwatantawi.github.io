@@ -140,6 +140,9 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .all:hover,.all:focus-visible{text-decoration:underline}
 .lane{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;background:repeating-linear-gradient(90deg,transparent 0 59px,color-mix(in srgb,var(--c) 13%,transparent) 59px 60px)}
 .big .lane{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rowlbl{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 75%,var(--mute));margin:2px 0 -2px}
+.rowlbl::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.rowlbl:not(:first-child){margin-top:8px}
 .big .met{font-size:clamp(28px,3vw,40px)}
 .clip{position:relative;display:flex;flex-direction:column;border-radius:10px;overflow:hidden;text-decoration:none;background:color-mix(in srgb,var(--c) 4%,#080e0b);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);transition:transform .2s ease,border-color .2s ease;cursor:pointer}
 .clip:hover,.clip:focus-visible{transform:translateY(-4px);border-color:var(--c);outline:none}
@@ -162,7 +165,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .plat{padding:0 12px 8px;color:var(--mute);font-size:13px}
 .wave{display:block;width:100%;height:28px;border-top:1px solid color-mix(in srgb,var(--c) 15%,transparent);margin-top:auto;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--c) 45%,transparent))}
 .wave path{fill:var(--c);opacity:.3}
-@media(max-width:900px){.track{grid-template-columns:1fr}.th{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.th p{flex-basis:100%}.all{margin:0 0 0 auto}.lane{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}.clip{flex:0 0 min(270px,74%);scroll-snap-align:start}.pl{opacity:1}}
+@media(max-width:900px){.track{grid-template-columns:1fr}.th{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px}.th p{flex-basis:100%}.all{margin:0 0 0 auto}.lane{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}.rowlbl{flex:0 0 auto;writing-mode:vertical-rl;transform:rotate(180deg);margin:0!important;font-size:11px;scroll-snap-align:start}.clip{flex:0 0 min(270px,74%);scroll-snap-align:start}.pl{opacity:1}}
 </style>
 <section class="sec work" id="work" aria-labelledby="wt">
   <div class="wrap">
@@ -316,16 +319,16 @@ const tracks=[
   {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",th:"thumbs/sf1.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
   {t:"Stopped for holding a can",m:"192K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",th:"thumbs/sf4.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/",a:[175000,"yt:FykYhu5oVTk"]},
   {t:"Off-duty cop loses control",m:"267K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",th:"thumbs/sf3.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"}]},
- {id:"V3",c:"#4fd8e8",big:1,name:"AI video",note:"Two AI pages I built solo. 120M+ views and 19 posts past 1M. Each video counts TikTok and Instagram together.",all:"https://www.tiktok.com/@worldas.ai",allTxt:"All AI video",clips:[
+ {id:"V3",c:"#4fd8e8",big:1,rows:["World As AI","Nation As AI"],name:"AI video",note:"Two AI pages I built solo. 120M+ views and 19 posts past 1M. Each video counts TikTok and Instagram together.",all:"https://www.tiktok.com/@worldas.ai",allTxt:"All AI video",clips:[
   {t:"Frontmen around the world, Part 2",m:"14.7M",s:"7.7M TikTok · 7M Instagram",a:["tt:7532535009685622021",7000000],f:"{0} TikTok · {1} Instagram",p:"World As AI",d:"0:53",k:"tiktok",i:"7532535009685622021",th:"thumbs/ai1.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7532535009685622021"},
   {t:"Frontmen around the world",m:"6M",s:"views on TikTok",a:["tt:7530679816366968070"],p:"World As AI",k:"tiktok",i:"7530679816366968070",th:"thumbs/ai2.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7530679816366968070"},
   {t:"Young-Hee's name in different countries, Part 2",m:"5M",s:"3.2M TikTok · 1.8M Instagram",a:["tt:7534019006311812357",1800000],f:"{0} TikTok · {1} Instagram",p:"World As AI",k:"tiktok",i:"7534019006311812357",th:"thumbs/ai3.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7534019006311812357"},
-  {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",a:["tt:7546635714880933126"],p:"World As AI",k:"tiktok",i:"7546635714880933126",th:"thumbs/ai4.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
   {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",a:["tt:7565189877164182840",124000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
+  {t:"Horror dolls on streets around the world, Part 2",m:"3M",s:"2.7M TikTok · 311K Instagram",a:["tt:7562592942838254860",311000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7562592942838254860",th:"thumbs/ai_hd2.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7562592942838254860"},
   {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",a:["tt:7545523022577421574"],p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
  {id:"V4",c:"#ff9f5a",name:"AI persona, start to finish",note:"A relationship-advice character I run solo: topic research, scripts, one consistent face and voice, the edit, publishing and analytics. 47K followers.",all:"ai-persona.html",allTxt:"All persona reels",clips:[
   {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
-  {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
+  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
   {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
   {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"}]},
  {id:"V5",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"long-form.html",allTxt:"All long-form",clips:[
@@ -353,7 +356,7 @@ const grad=(c,i)=>{const a=[[18,70],[62,22],[80,78],[34,30],[50,60],[22,25]][i%6
 const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="#fff"/></svg></span>`;
 document.getElementById("tracks").innerHTML=tracks.map((t,ti)=>`<div class="track${t.big?" big":""}" style="--c:${t.c}">
  <div class="th"><span class="tid"><i>${t.id}</i>Video track</span><h3>${t.name}</h3><p>${t.note}</p><a class="all" href="${t.all}">${t.allTxt} →</a></div>
- <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
+ <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `${t.rows&&i%3===0?`<div class="rowlbl">${t.rows[i/3]}</div>`:""}<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
   <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}${k.m?`<span class="met">${k.m}<small>${k.s}</small></span>`:""}</div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></div>`).join("");
 document.getElementById("roll").innerHTML=roles.map(x=>`<li><span class="r">${x.r}</span><span class="c">${x.c}</span><span class="d">${x.d}</span></li>`).join("");

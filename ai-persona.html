@@ -127,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main>
 <section class="wrap phero">
   <a class="back" href="index.html#work">← Back to the timeline</a>
-  <div class="ptag"><i>V4</i>Video track · AI persona, start to finish · 9 videos</div>
+  <div class="ptag"><i>V4</i>Video track · AI persona, start to finish · 11 videos</div>
   <h1>AI persona</h1>
   <p>A relationship-advice character I built from nothing and run entirely on my own. I research what the audience is struggling with, write every script, keep one face and one voice consistent across every reel, edit, publish, then read the analytics to decide what he says next. <b>47K followers</b> and reels up to <b>1.4M views</b>. <a href="https://www.facebook.com/profile.php?id=61590252996282" target="_blank" rel="noopener">Visit the page →</a></p>
   <ul class="did" aria-label="What I did"><li>Topic research</li><li>Scriptwriting</li><li>Character design</li><li>Same face, every reel</li><li>Same voice, every reel</li><li>Editing & captions</li><li>Publishing</li><li>Reading analytics</li></ul>
@@ -167,16 +167,20 @@ const src={
    th = cover image in the thumbs folder (false = plain card) · d = duration (optional) · o:"v" = vertical video.
    To add a new section, copy a whole {name:...,clips:[...]} block. */
 const groups=[
- {name:"Reels",clips:[
+ {name:"Latest reels",clips:[
   {t:"Skip the holiday table that hurts you",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2227940424796301",o:"v",d:"0:23",th:"thumbs/ap1.jpg"},
-  {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
+  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
   {t:"Toxic healing vs real healing",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1105881652232215",o:"v",d:"0:29",th:"thumbs/ap3.jpg"},
   {t:"The small things he never did",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1048958534881773",o:"v",d:"0:25",th:"thumbs/ap4.jpg"},
   {t:"You say “I’m fine” so easily",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1378211427636457",o:"v",d:"0:25",th:"thumbs/ap5.jpg"},
   {t:"Rest before your body forces you to",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1828175438516508",o:"v",d:"0:25",th:"thumbs/ap6.jpg"},
-  {t:"Mixed signals are the signal",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1138337765845693",o:"v",d:"0:23",th:"thumbs/ap7.jpg"},
   {t:"Forgive the woman you used to be",m:"",s:"",p:"Facebook Reels",k:"fb",i:"1024141136857279",o:"v",d:"0:30",th:"thumbs/ap8.jpg"},
   {t:"Do you miss him, or just the company?",m:"",s:"",p:"Facebook Reels",k:"fb",i:"2292295304673271",o:"v",d:"0:26",th:"thumbs/ap9.jpg"}
+ ]},
+ {name:"Most viral",clips:[
+  {t:"Marry the man who calls after the fight",m:"1.4M",s:"views",p:"Facebook Reels",k:"fb",i:"1484455010117791",o:"v",d:"0:24",th:"thumbs/ap2.jpg",a:["fb:1484455010117791"]},
+  {t:"A real man gives you peace",m:"1M",s:"views",p:"Facebook Reels",k:"fb",i:"1040475152248467",o:"v",d:"0:20",th:"thumbs/ap10.jpg",a:["fb:1040475152248467"]},
+  {t:"Never trust a man who does this",m:"59K",s:"views",p:"Facebook Reels",k:"fb",i:"4037232703240086",o:"v",d:"0:21",th:"thumbs/ap11.jpg",a:["fb:4037232703240086"]}
  ]}
 ];
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
