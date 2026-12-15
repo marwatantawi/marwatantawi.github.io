@@ -63,9 +63,14 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
 .mon::before{content:"";position:absolute;inset:clamp(8px,1.1vw,14px);border:1px dashed #2c5543;border-radius:4px;pointer-events:none}
 .mon::after{content:"";position:absolute;inset:clamp(18px,2.5vw,32px);border:1px dashed #1f3f32;border-radius:4px;pointer-events:none}
 .grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.mtop{position:relative;display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;z-index:1}
+.mtop{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;color:var(--mute);font-size:14px;z-index:1}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff4d5e;box-shadow:0 0 10px #ff4d5e}
+.mleft{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.socials a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px 0 12px;border-radius:999px;border:1px solid rgba(157,179,167,.35);background:rgba(4,12,9,.45);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:border-color .2s,color .2s}
+.socials a:hover,.socials a:focus-visible{border-color:var(--em);color:var(--em);outline:none}
+.socials svg{width:16px;height:16px;flex:none}
 .word{position:relative;z-index:1;align-self:center;margin:0;font-family:var(--disp);font-weight:800;line-height:.9;letter-spacing:-.055em;font-size:clamp(46px,17.5cqi,228px);background:linear-gradient(180deg,#f6fffb 0%,#c4f9e4 55%,var(--em) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .word span{display:block;font-family:"Inter",sans-serif;font-weight:600;font-size:clamp(16px,2.3cqi,26px);letter-spacing:-.01em;line-height:1.3;-webkit-text-fill-color:var(--ink);color:var(--ink);margin-top:.7em}
 .mbot{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
@@ -86,7 +91,7 @@ h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,4.6vw,50px);line
   <img class="tlbg" src="img/timeline.jpg" alt="" aria-hidden="true">
   <div class="mon">
     <div class="grain"></div>
-    <div class="mtop"><span class="live">Program</span><span class="tc">TC 00:00:00:01</span></div>
+    <div class="mtop"><div class="mleft"><span class="live">Program</span><nav class="socials" aria-label="Profiles"><a href="https://www.linkedin.com/in/marwa-ismail" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="https://www.youtube.com/@AGirlEditor7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>YouTube · A Girl Editor</a></nav></div><span class="tc">TC 00:00:00:01</span></div>
     <h1 class="word">Portfolio<span>Marwa Ismail · Senior Video Editor &amp; AI Video Creator</span></h1>
     <div class="mbot">
       <p class="who">8+ years of <b>ads, motion graphics, YouTube long-form, trailers and AI video</b> for studios in Canada, the US and Switzerland.</p>
@@ -187,7 +192,7 @@ div.ch:hover{transform:none;border-color:var(--line);border-top-color:var(--c)}
       <a class="ch" style="--c:#c77dff" href="https://www.youtube.com/@AGirlEditor7"><small>My channel · YouTube</small><b>A Girl Editor</b><span class="n">122K</span><span class="d">subscribers</span><span class="go">Visit channel →</span></a>
       <a class="ch" style="--c:#4fd8e8" href="https://www.tiktok.com/@worldas.ai"><small>Client page · TikTok &amp; Instagram</small><b>World As AI</b><span class="n">73K</span><span class="d">followers at peak · 12 videos past 1M</span><span class="go">Visit page →</span></a>
       <a class="ch" style="--c:#4f7cff" href="https://www.tiktok.com/@nationsas.ai"><small>Client page · TikTok &amp; Instagram</small><b>Nation As AI</b><span class="n">53.4M</span><span class="d">views on its top reel · 39K followers at peak</span><span class="go">Visit page →</span></a>
-      <div class="ch" style="--c:#ff5a6e"><small>An AI persona · Facebook</small><b>Relationship Advice</b><span class="n">47K+</span><span class="d">followers · reels up to 1.4M views</span><span class="go nolink">Link shared on request</span></div>
+      <a class="ch" style="--c:#ff9f5a" href="https://www.facebook.com/profile.php?id=61590252996282"><small>An AI persona · Facebook</small><b>Mindset with Luca</b><span class="n">47K+</span><span class="d">followers · reels up to 1.4M views</span><span class="go">Visit page →</span></a>
     </div>
   </div>
 </section>
@@ -290,14 +295,16 @@ const src={
  drive:i=>[`https://drive.google.com/file/d/${i}/preview`,`https://drive.google.com/file/d/${i}/view`,"h"],
  short:i=>[`https://www.youtube.com/embed/${i}?autoplay=1&rel=0`,`https://www.youtube.com/shorts/${i}`,"v"],
  tiktok:(i,u)=>[`https://www.tiktok.com/embed/v2/${i}`,u,"v"],
- ig:(i,u)=>[`https://www.instagram.com/reel/${i}/embed`,u,"v"]
+ ig:(i,u)=>[`https://www.instagram.com/reel/${i}/embed`,u,"v"],
+ fb:i=>[`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent("https://www.facebook.com/reel/"+i)}&show_text=false&autoplay=1`,`https://www.facebook.com/reel/${i}`,"v"]
 };
 /* HOW TO ADD OR CHANGE A VIDEO
    Each video is one line inside "clips". Copy a line, paste it, and change:
    t = title · m = big number or label · s = small text under it · p = platform line
-   k = where it lives: "vimeo", "drive", "short" (YouTube Shorts), "tiktok" or "ig"
+   k = where it lives: "vimeo", "drive", "short" (YouTube Shorts), "tiktok", "ig" or "fb" (Facebook reel)
    i = the video's ID from its link · u = the full link (only needed for tiktok and ig)
-   th = cover image file in the thumbs folder (optional) · d = duration (optional) · o:"v" = vertical video. Drive videos must be shared as "Anyone with the link". */
+   th = cover image file in the thumbs folder (optional) · d = duration (optional) · o:"v" = vertical video. Drive videos must be shared as "Anyone with the link".
+   a = (optional) keeps the big number up to date by itself. List the parts that add up to the number: "tt:ID" (TikTok), "yt:ID" (YouTube), "fb:ID" (Facebook reel) are refreshed every 2 days from counts.json; a plain number (like 7000000 for Instagram) stays as you typed it. f = (optional) the small text, with {0} {1} standing for each part. */
 const tracks=[
  {id:"V1",c:"#3df5b4",name:"Ads & motion graphics",note:"Brand promos, explainers and 3D motion tracking.",all:"motion.html",allTxt:"All motion work",clips:[
   {t:"Base360 app promo",m:"UI motion",s:"SaaS spokesperson ad",p:"Motion graphics · 2026",k:"drive",i:"1z7YhVGnzIFAKP4SpiBZ2KCoBKA-q2Cr6",th:"thumbs/m1.jpg"},
@@ -305,17 +312,17 @@ const tracks=[
   {t:"Dressbarn promo",m:"Promo",s:"fashion retail",p:"Brand ad",d:"0:51",k:"vimeo",i:"1243893516",th:"thumbs/m3.jpg"},
   {t:"Elite Bookings",m:"3D",s:"motion tracking",p:"Brand explainer",d:"2:53",k:"vimeo",i:"1243894565",th:"thumbs/m4.jpg"}]},
  {id:"V2",c:"#ff5a6e",name:"Short-form that travelled",note:"True-crime shorts cut for the first second.",all:"short-form.html",allTxt:"All short-form",clips:[
+  {t:"Principal stands up to police",m:"4.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DCzvCu5utHI",th:"thumbs/sf_principal.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DCzvCu5utHI/"},
   {t:"Resisting arrest",m:"3.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DC4ZgIKtfmE",th:"thumbs/sf1.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/"},
-  {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc",th:"thumbs/sf2.jpg"},
-  {t:"Off-duty cop loses control",m:"268K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",th:"thumbs/sf3.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"},
-  {t:"Stopped for holding a can",m:"193K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",th:"thumbs/sf4.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/"}]},
+  {t:"Stopped for holding a can",m:"192K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",th:"thumbs/sf4.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/",a:[175000,"yt:FykYhu5oVTk"]},
+  {t:"Off-duty cop loses control",m:"267K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",th:"thumbs/sf3.jpg",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/"}]},
  {id:"V3",c:"#4fd8e8",big:1,name:"AI video",note:"Two AI pages I built solo. 120M+ views and 19 posts past 1M. Each video counts TikTok and Instagram together.",all:"https://www.tiktok.com/@worldas.ai",allTxt:"All AI video",clips:[
-  {t:"Frontmen around the world, Part 2",m:"14M+",s:"7.7M TikTok · 7M Instagram",p:"World As AI",d:"0:53",k:"tiktok",i:"7532535009685622021",th:"thumbs/ai1.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7532535009685622021"},
-  {t:"Frontmen around the world",m:"6M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7530679816366968070",th:"thumbs/ai2.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7530679816366968070"},
-  {t:"Young-Hee's name in different countries, Part 2",m:"5M",s:"3.2M TikTok · 1.8M Instagram",p:"World As AI",k:"tiktok",i:"7534019006311812357",th:"thumbs/ai3.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7534019006311812357"},
-  {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",p:"World As AI",k:"tiktok",i:"7546635714880933126",th:"thumbs/ai4.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
-  {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
-  {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
+  {t:"Frontmen around the world, Part 2",m:"14.7M",s:"7.7M TikTok · 7M Instagram",a:["tt:7532535009685622021",7000000],f:"{0} TikTok · {1} Instagram",p:"World As AI",d:"0:53",k:"tiktok",i:"7532535009685622021",th:"thumbs/ai1.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7532535009685622021"},
+  {t:"Frontmen around the world",m:"6M",s:"views on TikTok",a:["tt:7530679816366968070"],p:"World As AI",k:"tiktok",i:"7530679816366968070",th:"thumbs/ai2.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7530679816366968070"},
+  {t:"Young-Hee's name in different countries, Part 2",m:"5M",s:"3.2M TikTok · 1.8M Instagram",a:["tt:7534019006311812357",1800000],f:"{0} TikTok · {1} Instagram",p:"World As AI",k:"tiktok",i:"7534019006311812357",th:"thumbs/ai3.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7534019006311812357"},
+  {t:"Demon hunters around the world, Part 3",m:"4.3M",s:"views on TikTok",a:["tt:7546635714880933126"],p:"World As AI",k:"tiktok",i:"7546635714880933126",th:"thumbs/ai4.jpg",u:"https://www.tiktok.com/@worldas.ai/video/7546635714880933126"},
+  {t:"Horror dolls on streets around the world, Part 3",m:"3.3M",s:"3.2M TikTok · 124K Instagram",a:["tt:7565189877164182840",124000],f:"{0} TikTok · {1} Instagram",p:"Nation As AI",k:"tiktok",i:"7565189877164182840",th:"thumbs/ai5.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7565189877164182840"},
+  {t:"Gothic family around the world, Part 2",m:"2.6M",s:"views on TikTok",a:["tt:7545523022577421574"],p:"Nation As AI",k:"tiktok",i:"7545523022577421574",th:"thumbs/ai6.jpg",u:"https://www.tiktok.com/@nationsas.ai/video/7545523022577421574"}]},
  {id:"V4",c:"#c77dff",name:"YouTube & long-form",note:"Documentary episodes built for watch time.",all:"long-form.html",allTxt:"All long-form",clips:[
   {t:"The Japanese Real-Life Truman Show",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"1cyB-kQbmRIeGg7JNzr8I4v1xMKYFpb9k",th:"thumbs/lf1.jpg"},
   {t:"The Disappearance of the Frog Boys",m:"Doc",s:"full episode",p:"YouTube long-form",k:"drive",i:"15sGg8KoCBrL4WKLEqjsaHnRm4wbxkjhd",th:"thumbs/lf2.jpg"},
@@ -341,7 +348,7 @@ const grad=(c,i)=>{const a=[[18,70],[62,22],[80,78],[34,30],[50,60],[22,25]][i%6
 const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="#fff"/></svg></span>`;
 document.getElementById("tracks").innerHTML=tracks.map((t,ti)=>`<div class="track${t.big?" big":""}" style="--c:${t.c}">
  <div class="th"><span class="tid"><i>${t.id}</i>Video track</span><h3>${t.name}</h3><p>${t.note}</p><a class="all" href="${t.all}">${t.allTxt} →</a></div>
- <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}" style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
+ <div class="lane">${t.clips.map((k,i)=>{const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-t="${ti}" data-i="${i}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(t.c,i)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
   <div class="lbl"></div><div class="art" data-t="${ti}" data-i="${i}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></div>`).join("");
 document.getElementById("roll").innerHTML=roles.map(x=>`<li><span class="r">${x.r}</span><span class="c">${x.c}</span><span class="d">${x.d}</span></li>`).join("");
@@ -359,7 +366,7 @@ document.querySelectorAll(".art[data-t]").forEach(a=>{const k=tracks[a.dataset.t
 if(REEL){document.getElementById("reelbox").innerHTML=`<iframe src="${REEL}" title="Showreel" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`}
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
-const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");sm.textContent=`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
+const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
 const close=()=>{lb.classList.remove("on");scr.innerHTML="";document.body.style.overflow="";last&&last.focus()};
 document.getElementById("tracks").addEventListener("click",e=>{const a=e.target.closest(".clip");if(!a)return;e.preventDefault();open(tracks[a.dataset.t].clips[a.dataset.i],a)});
 xb.addEventListener("click",close);
@@ -373,5 +380,6 @@ addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(u
 addEventListener("resize",upd);upd();
 }
 </script>
+<script src="counts.js" defer></script>
 </body>
 </html>

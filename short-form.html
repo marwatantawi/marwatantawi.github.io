@@ -122,7 +122,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <main>
 <section class="wrap phero">
   <a class="back" href="index.html#work">← Back to the timeline</a>
-  <div class="ptag"><i>V2</i>Video track · Short-form that travelled · 16 videos</div>
+  <div class="ptag"><i>V2</i>Video track · Short-form that travelled · 17 videos</div>
   <h1>All short-form</h1>
   <p>True-crime shorts cut for the first second, and longer vertical episodes. When a video ran on more than one platform, the views are added together.</p>
   <div class="pline" aria-hidden="true"></div>
@@ -161,17 +161,18 @@ const src={
    To add a new section, copy a whole {name:...,clips:[...]} block. */
 const groups=[
  {name:"True-crime shorts",clips:[
+  {t:"Principal stands up to police",m:"4.1M",s:"views",p:"Instagram Reels",k:"ig",i:"DCzvCu5utHI",u:"https://www.instagram.com/truecrimesdigest/reel/DCzvCu5utHI/",th:"thumbs/sf_principal.jpg"},
   {t:"Resisting arrest",m:"3.1M",s:"views on 2 platforms",p:"Instagram + TikTok",k:"ig",i:"DC4ZgIKtfmE",u:"https://www.instagram.com/truecrimesdigest/reel/DC4ZgIKtfmE/",th:"thumbs/sf1.jpg"},
-  {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc",th:"thumbs/sf2.jpg"},
-  {t:"Off-duty cop loses control",m:"268K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/",th:"thumbs/sf3.jpg"},
-  {t:"Stopped for holding a can",m:"193K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/",th:"thumbs/sf4.jpg"},
+  {t:"Uber Eats worker attacked",m:"400K",s:"views",p:"YouTube Shorts",k:"short",i:"iS1mVh88Vbc",a:["yt:iS1mVh88Vbc"],th:"thumbs/sf2.jpg"},
+  {t:"Off-duty cop loses control",m:"267K",s:"views",p:"Instagram Reels",k:"ig",i:"DEKqJafutG9",u:"https://www.instagram.com/truecrimesdigest/reel/DEKqJafutG9/",th:"thumbs/sf3.jpg"},
+  {t:"Stopped for holding a can",m:"192K",s:"views on 2 platforms",p:"Instagram + Shorts",k:"ig",i:"DDTXDstuaIK",a:[175000,"yt:FykYhu5oVTk"],u:"https://www.instagram.com/truecrimesdigest/reel/DDTXDstuaIK/",th:"thumbs/sf4.jpg"},
   {t:"Fake ID at the airport",m:"117K",s:"views on 2 platforms",p:"TikTok + Instagram",k:"tiktok",i:"7442053164435524919",u:"https://www.tiktok.com/@truecrimestt/video/7442053164435524919",th:"thumbs/sf_airport.jpg"},
   {t:"The DUI smile",m:"107K",s:"views",p:"Instagram Reels",k:"ig",i:"DC2IHsju-6b",u:"https://www.instagram.com/truecrimesdigest/reel/DC2IHsju-6b/",th:"thumbs/sf_dui.jpg"},
   {t:"The borrowed identity",m:"96K",s:"views",p:"Instagram Reels",k:"ig",i:"DC9g2q6NEdR",u:"https://www.instagram.com/truecrimesdigest/reel/DC9g2q6NEdR/",th:"thumbs/sf_fraud.jpg"},
   {t:"The “donor” above the law",m:"72K",s:"views on 2 platforms",p:"Instagram + TikTok",k:"ig",i:"DEbls0yOxq4",u:"https://www.instagram.com/truecrimesdigest/reel/DEbls0yOxq4/",th:"thumbs/sf_donor.jpg"},
-  {t:"The Peter Bergmann case",m:"57K",s:"views",p:"TikTok",k:"tiktok",i:"7398650067969674501",u:"https://www.tiktok.com/@truecrimestt/video/7398650067969674501",th:"thumbs/sf_bergmann.jpg"},
-  {t:"An illegal stop",m:"54K",s:"views",p:"YouTube Shorts",k:"short",i:"HlcN15I4ZQk",th:"thumbs/sf_illegalstop.jpg"},
-  {t:"Law student knows his rights",m:"50K",s:"views",p:"TikTok",k:"tiktok",i:"7448456238951697670",u:"https://www.tiktok.com/@truecrimestt/video/7448456238951697670",th:"thumbs/sf_lawstudent.jpg"}
+  {t:"The Peter Bergmann case",m:"57K",s:"views",p:"TikTok",k:"tiktok",i:"7398650067969674501",a:["tt:7398650067969674501"],u:"https://www.tiktok.com/@truecrimestt/video/7398650067969674501",th:"thumbs/sf_bergmann.jpg"},
+  {t:"An illegal stop",m:"54K",s:"views",p:"YouTube Shorts",k:"short",i:"HlcN15I4ZQk",a:["yt:HlcN15I4ZQk"],th:"thumbs/sf_illegalstop.jpg"},
+  {t:"Law student knows his rights",m:"50K",s:"views",p:"TikTok",k:"tiktok",i:"7448456238951697670",a:["tt:7448456238951697670"],u:"https://www.tiktok.com/@truecrimestt/video/7448456238951697670",th:"thumbs/sf_lawstudent.jpg"}
  ]},
  {name:"Vertical episodes",clips:[
   {t:"Oprah Winfrey",m:"Episode",s:"celebrity story",p:"Vertical episode",k:"vimeo",i:"1243893090",th:"thumbs/sf_oprah.jpg",d:"2:14",o:"v"},
@@ -187,7 +188,7 @@ const grad=(c,i)=>{const a=[[18,70],[62,22],[80,78],[34,30],[50,60],[22,25]][i%6
 const play=`<span class="pl" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 1l11 6-11 6z" fill="#fff"/></svg></span>`;
 const C=getComputedStyle(document.body).getPropertyValue("--c").trim();
 const all=[];
-document.getElementById("groups").innerHTML=groups.map(g=>`<section class="group" aria-label="${g.name}"><div class="ghead"><h2>${g.name}</h2><span>${g.clips.length} video${g.clips.length>1?"s":""}</span></div><div class="grid">${g.clips.map((k,i)=>{const n=all.push(k)-1;const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-n="${n}" style="--g:${grad(C,n)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
+document.getElementById("groups").innerHTML=groups.map(g=>`<section class="group" aria-label="${g.name}"><div class="ghead"><h2>${g.name}</h2><span>${g.clips.length} video${g.clips.length>1?"s":""}</span></div><div class="grid">${g.clips.map((k,i)=>{const n=all.push(k)-1;const s=src[k.k](k.i,k.u);return `<a class="clip" href="${s[1]}" data-n="${n}"${k.a?` data-a="${encodeURIComponent(JSON.stringify({a:k.a,f:k.f||""}))}"`:""} style="--g:${grad(C,n)}" aria-label="Play ${k.t}, ${k.m} ${k.s}">
   <div class="lbl"></div><div class="art" data-n="${n}"><img class="thumb" alt="" loading="lazy">${play}${k.d?`<span class="dur">${k.d}</span>`:""}<span class="met">${k.m}<small>${k.s}</small></span></div>
   <div class="cap">${k.t}</div><div class="plat">${k.p}</div>${wave()}</a>`}).join("")}</div></section>`).join("");
 const setTh=(img,url)=>{if(!url)return;img.onload=()=>img.parentElement.classList.add("ok");img.src=url};
@@ -203,7 +204,7 @@ const thumbFor=async k=>{
 document.querySelectorAll(".art[data-n]").forEach(a=>{thumbFor(all[a.dataset.n]).then(u=>setTh(a.querySelector(".thumb"),u))});
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin"),scr=document.getElementById("scr"),lbt=document.getElementById("lbt"),orig=document.getElementById("orig"),xb=document.getElementById("x");
 let last=null;
-const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");sm.textContent=`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
+const open=(k,el)=>{const s=src[k.k](k.i,k.u);last=el;lbin.classList.toggle("v",(k.o||s[2])==="v");lbt.innerHTML="";lbt.append(k.t);const sm=document.createElement("small");const me=el&&el.querySelector(".met");sm.textContent=me?`${me.firstChild.textContent} ${me.lastChild.textContent} · ${k.p}`:`${k.m} ${k.s} · ${k.p}`;lbt.append(sm);orig.href=s[1];scr.innerHTML=`<iframe src="${s[0]}" title="${k.t.replace(/"/g,"")}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;lb.classList.add("on");document.body.style.overflow="hidden";xb.focus()};
 const close=()=>{lb.classList.remove("on");scr.innerHTML="";document.body.style.overflow="";last&&last.focus()};
 document.getElementById("groups").addEventListener("click",e=>{const a=e.target.closest(".clip");if(!a)return;e.preventDefault();open(all[a.dataset.n],a)});
 xb.addEventListener("click",close);
@@ -217,5 +218,6 @@ addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(u
 addEventListener("resize",upd);upd();
 }
 </script>
+<script src="counts.js" defer></script>
 </body>
 </html>
